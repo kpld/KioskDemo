@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.kpld.kioskdemo'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.kpld.kioskdemo"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        // Throwaway demo keystore committed to the repo so every build
+        // signs identically and overlay installs keep working.
+        // Never use this for production.
+        demo {
+            storeFile file('../demo-debug.keystore')
+            storePassword 'kioskdemo'
+            keyAlias 'kioskdemo'
+            keyPassword 'kioskdemo'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.demo
+        }
+        release {
+            signingConfig signingConfigs.demo
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.20'
+}
